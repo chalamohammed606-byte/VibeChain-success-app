@@ -1,0 +1,65 @@
+{
+  "entities": {
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Public directory metrics for VibeChain users",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique user ID" },
+        "username": { "type": "string", "description": "User handle" },
+        "avatar": { "type": "string", "description": "Profile picture URL" },
+        "bio": { "type": "string", "description": "Profile bio text" },
+        "vibes": { "type": "integer", "description": "Overall vibe score" }
+      },
+      "required": ["id", "username", "avatar"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private details isolated for PII security",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "createdAt": { "type": "integer" }
+      },
+      "required": ["email", "createdAt"]
+    },
+    "Video": {
+      "title": "Video",
+      "description": "Interactive cinematic post on VibeChain",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "url": { "type": "string" },
+        "thumbnail": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorAvatar": { "type": "string" },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "sharesCount": { "type": "integer" },
+        "viewsCount": { "type": "integer" },
+        "trendingScore": { "type": "integer" },
+        "chainId": { "type": "string" },
+        "createdAt": { "type": "integer" },
+        "tags": { "type": "array" }
+      },
+      "required": ["id", "url", "authorId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/public/profile": {
+      "schema": "UserPublic",
+      "description": "Public profile metrics"
+    },
+    "/users/{userId}/private/info": {
+      "schema": "UserPrivate",
+      "description": "Private user PII parameters"
+    },
+    "/videos/{videoId}": {
+      "schema": "Video",
+      "description": "Main flow of video streams"
+    }
+  }
+}

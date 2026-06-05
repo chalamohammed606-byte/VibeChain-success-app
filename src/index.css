@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  --color-neon-pink: #ff00ff;
+  --color-neon-purple: #9d00ff;
+  --color-neon-violet: #6a00ff;
+  --color-glass: rgba(255, 255, 255, 0.05);
+  --color-glass-border: rgba(255, 255, 255, 0.1);
+  
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Anton', sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-black text-white selection:bg-neon-pink/30 overflow-hidden;
+    font-family: var(--font-sans);
+  }
+
+  /* Custom scrollbar for webkit */
+  ::-webkit-scrollbar {
+    width: 0px;
+    background: transparent;
+  }
+}
+
+.glass {
+  background: var(--color-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-glass-border);
+}
+
+.neon-glow {
+  box-shadow: 0 0 15px var(--color-neon-pink), 0 0 5px var(--color-neon-purple);
+}
+
+.cinematic-bg {
+  background: radial-gradient(circle at 50% -20%, #3a005c 0%, transparent 70%),
+              radial-gradient(circle at 0% 100%, #1a0033 0%, transparent 50%);
+}

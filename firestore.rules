@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global Safety Net Default-Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reuseable global check primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Public Profile matching logic
+    match /users/{userId}/public/profile {
+      allow read: if true;
+      allow write: if isOwner(userId);
+    }
+
+    // Private Info matching logic (PII Isolation Strategy)
+    match /users/{userId}/private/info {
+      allow read, write: if isOwner(userId) && request.auth.token.email_verified == true;
+    }
+
+    // Videos matching logic
+    match /videos/{videoId} {
+      allow read: if true;
+      allow create: if isValidId(videoId) && 
+                    (!isSignedIn() || request.resource.data.authorId == request.auth.uid);
+      allow update: if (isSignedIn() && resource.data.authorId == request.auth.uid) || 
+                    (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likesCount', 'trendingScore', 'chainId']));
+      allow delete: if isSignedIn() && resource.data.authorId == request.auth.uid;
+    }
+  }
+}

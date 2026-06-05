@@ -1,0 +1,13 @@
+{
+  "name": "VibeChain",
+  "description": "Futuristic AI-powered social video platform featuring linked video chains, glassmorphism UI, and cinematic neon aesthetics.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "AI Video Editing",
+    "Social Networking",
+    "Real-time Chat"
+  ]
+}
